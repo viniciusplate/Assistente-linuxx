@@ -1,0 +1,278 @@
+/* Configurações Globais (Cores Nord Theme) */
+:root {
+    --bg-main: #20232a; /* Fundo principal mais escuro */
+    --bg-card: #2e3440; /* Fundo dos cartões (darker Nord) */
+    --bg-code: #242933; /* Fundo ultra-escuro para o bloco de código */
+    --color-text: #eceff4; /* Texto principal (snow storm light) */
+    --color-text-subtle: #d8dee9; /* Texto secundário (snow storm dark) */
+    --color-primary: #88c0d0; /* Azul acinzentado vibrante (nord blue) */
+    --color-secondary: #88c0d0; /* Vermelho suave (nord red) */
+    --color-tertiary: #a3be8c; /* Verde amigável (nord green) */
+    --color-orange: #88c0d0; /* Laranja (nord orange) */
+
+    --font-stack: 'Inter', sans-serif; 
+    --font-code: 'Fira Code', 'Roboto Mono', monospace;
+
+    --border-radius-main: 10px;
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.2);
+    --shadow-dark: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--bg-main);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ---------------- HEADER (Mais Clean) ---------------- */
+.header {
+    background-color: var(--bg-card);
+    border-bottom: 3px solid var(--color-primary);
+    padding: 15px 0;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-dark);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin: 0;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: var(--color-text);
+}
+
+/* Estilos de imagem (removidos) */
+
+/* ---------------- SELETORES GERAIS (Idioma e Distro) ---------------- */
+.distro-selector {
+    padding: 25px;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-main);
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--bg-code);
+}
+
+.lang-selector, .distro-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; 
+}
+
+button {
+    background: var(--bg-code);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 10px 18px;
+    border-radius: 8px; 
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    font-size: 0.95em;
+    font-weight: 600;
+    text-transform: uppercase;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background-color: rgba(136, 192, 208, 0.15);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border-color: var(--color-tertiary);
+    color: var(--color-tertiary);
+}
+
+button.active {
+    background-color: var(--color-primary);
+    color: var(--bg-main);
+    border-color: var(--color-primary);
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(136, 192, 208, 0.5);
+    transform: translateY(0);
+}
+
+.distro-selector h2 {
+    font-size: 1.5em;
+    color: var(--color-text);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--bg-code);
+    font-weight: 700;
+}
+
+/* ---------------- CARTÕES DE COMANDO ---------------- */
+.commands-list {
+    /* Layout de duas colunas (ou mais) */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px; 
+}
+
+.command-card {
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius-main);
+    padding: 30px;
+    box-shadow: var(--shadow-dark);
+    border: 1px solid var(--bg-code);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.command-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.command-card h3 {
+    color: var(--color-secondary);
+    border-bottom: 1px dashed var(--bg-code);
+    padding-bottom: 12px;
+    margin-top: 0;
+    font-size: 1.7em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.command-card p {
+    font-size: 1.05em;
+    color: var(--color-text-subtle);
+    margin-bottom: 20px;
+}
+
+/* ---------------- BLOCO DE CÓDIGO (Pre) ---------------- */
+.tabs {
+    position: relative;
+    margin-top: 20px;
+}
+
+.tab-content {
+    display: none;
+    padding: 0;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.distro-info {
+    font-size: 0.95em;
+    color: var(--color-tertiary);
+    margin: 0 0 8px 0;
+    font-family: var(--font-code);
+    font-weight: 600;
+}
+
+.code-block {
+    background-color: var(--bg-code);
+    color: var(--color-orange);
+    padding: 20px;
+    border-radius: var(--border-radius-main);
+    overflow-x: auto;
+    font-family: var(--font-code);
+    position: relative;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-size: 1em;
+    margin-bottom: 0;
+    border: 1px solid var(--bg-card);
+}
+
+.copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 7px 14px;
+    background-color: var(--color-secondary);
+    color: var(--bg-code);
+    border: none;
+    font-size: 0.85em;
+    font-weight: 700;
+    border-radius: 6px;
+    opacity: 0.9;
+    z-index: 10;
+    transition: all 0.2s ease-in-out;
+}
+
+.copy-btn:hover {
+    opacity: 1;
+    background-color: #e06c75;
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .commands-list {
+        grid-template-columns: 1fr;
+    }
+    .header .container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    .lang-selector {
+        width: 100%;
+        justify-content: space-around;
+    }
+    .command-card {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+    .distro-selector, .command-card {
+        padding: 20px;
+    }
+    .logo {
+        font-size: 1.5em;
+    }
+    button {
+        padding: 8px 12px;
+        font-size: 0.85em;
+    }
+    .commands-list {
+        gap: 20px;
+    }
+    .command-card h3 {
+        font-size: 1.4em;
+    }
+    .code-block {
+        font-size: 0.9em;
+        padding: 15px;
+    }
+    .copy-btn {
+        top: 8px;
+        right: 8px;
+        padding: 6px 10px;
+        font-size: 0.75em;
+    }
+}

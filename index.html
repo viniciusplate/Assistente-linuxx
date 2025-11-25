@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Command Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="lang-selector">
+                <button class="btn-lang active" data-lang="pt-br">PT-BR</button>
+                <button class="btn-lang" data-lang="es">ESPANHOL</button>
+                <button class="btn-lang" data-lang="en">INGLÊS</button>
+            </div>
+            <div class="logo-section">
+                <h1 class="logo"></h1>
+                </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="distro-selector">
+            <h2></h2>
+            <div class="distro-buttons">
+                <button class="btn-distro active">Arch Linux</button>
+                <button class="btn-distro">Manjaro</button>
+                <button class="btn-distro">OpenSuse</button>
+                <button class="btn-distro">Ubuntu</button>
+                <button class="btn-distro">Xubuntu</button>
+                <button class="btn-distro">Garuda</button>
+            </div>
+        </section>
+
+        <section class="commands-list">
+            
+            <article class="command-card">
+                <h3 data-key="cmd_update_title"></h3>
+                <p data-key="cmd_update_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_arch"></p>
+                        <pre class="code-block"><code>sudo pacman -Syu</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+
+                    <div class="tab-content" data-distro="ubuntu">
+                        <p class="distro-info" data-key="info_ubuntu"></p>
+                        <pre class="code-block"><code>sudo apt update && sudo apt upgrade -y</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_user_title"></h3>
+                <p data-key="cmd_user_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_arch"></p>
+                        <pre class="code-block"><code>sudo useradd -m -G wheel (nome_do_usuario)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+
+                    <div class="tab-content" data-distro="ubuntu">
+                        <p class="distro-info" data-key="info_ubuntu"></p>
+                        <pre class="code-block"><code>sudo adduser (nome_do_usuario)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="command-card">
+                <h3 data-key="cmd_install_title"></h3>
+                <p data-key="cmd_install_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_arch"></p>
+                        <pre class="code-block"><code>sudo pacman -S (nome_do_pacote)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                    <div class="tab-content" data-distro="ubuntu">
+                        <p class="distro-info" data-key="info_ubuntu"></p>
+                        <pre class="code-block"><code>sudo apt install (nome_do_pacote)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                    <div class="tab-content" data-distro="suse">
+                        <p class="distro-info" data-key="info_suse"></p>
+                        <pre class="code-block"><code>sudo zypper install (nome_do_pacote)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_chmod_title"></h3>
+                <p data-key="cmd_chmod_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>chmod +x (nome_do_arquivo)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_ls_title"></h3>
+                <p data-key="cmd_ls_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>ls -lah</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_disk_title"></h3>
+                <p data-key="cmd_disk_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>df -h</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_ps_title"></h3>
+                <p data-key="cmd_ps_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>ps aux | grep (nome_do_programa)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_ip_title"></h3>
+                <p data-key="cmd_ip_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>ip a</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_wget_title"></h3>
+                <p data-key="cmd_wget_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>wget (link_do_arquivo)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="command-card">
+                <h3 data-key="cmd_tar_title"></h3>
+                <p data-key="cmd_tar_desc"></p>
+                
+                <div class="tabs">
+                    <div class="tab-content active" data-distro="arch">
+                        <p class="distro-info" data-key="info_all"></p>
+                        <pre class="code-block"><code>tar -czvf (nome_do_arquivo.tar.gz) (nome_do_diretorio)</code></pre>
+                        <button class="copy-btn" data-key="copy"></button>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
